@@ -1,0 +1,175 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Midnight Violet — dark by default */
+  --radius: 0.75rem;
+  --background: oklch(0.13 0.02 280);
+  --foreground: oklch(0.97 0.01 290);
+  --card: oklch(0.17 0.025 282);
+  --card-foreground: oklch(0.97 0.01 290);
+  --popover: oklch(0.17 0.03 282);
+  --popover-foreground: oklch(0.97 0.01 290);
+  --primary: oklch(0.62 0.22 295);
+  --primary-foreground: oklch(0.99 0.005 290);
+  --primary-glow: oklch(0.75 0.2 305);
+  --secondary: oklch(0.22 0.03 285);
+  --secondary-foreground: oklch(0.97 0.01 290);
+  --muted: oklch(0.2 0.025 285);
+  --muted-foreground: oklch(0.7 0.03 290);
+  --accent: oklch(0.3 0.08 295);
+  --accent-foreground: oklch(0.97 0.01 290);
+  --destructive: oklch(0.62 0.24 22);
+  --destructive-foreground: oklch(0.99 0.005 290);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.62 0.22 295);
+  --chart-1: oklch(0.62 0.22 295);
+  --chart-2: oklch(0.7 0.18 200);
+  --chart-3: oklch(0.75 0.2 60);
+  --chart-4: oklch(0.65 0.25 340);
+  --chart-5: oklch(0.7 0.18 150);
+  --sidebar: oklch(0.15 0.025 282);
+  --sidebar-foreground: oklch(0.97 0.01 290);
+  --sidebar-primary: oklch(0.62 0.22 295);
+  --sidebar-primary-foreground: oklch(0.99 0.005 290);
+  --sidebar-accent: oklch(0.22 0.03 285);
+  --sidebar-accent-foreground: oklch(0.97 0.01 290);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.62 0.22 295);
+
+  --gradient-primary: linear-gradient(135deg, oklch(0.62 0.22 295), oklch(0.75 0.2 320));
+  --gradient-hero: radial-gradient(ellipse at top, oklch(0.35 0.18 295 / 0.55), transparent 60%),
+    radial-gradient(ellipse at bottom right, oklch(0.4 0.2 320 / 0.4), transparent 55%);
+  --shadow-glow: 0 0 60px -10px oklch(0.62 0.22 295 / 0.5);
+  --shadow-elegant: 0 20px 60px -20px oklch(0.1 0.05 280 / 0.7);
+}
+
+@theme inline {
+  --color-primary-glow: var(--primary-glow);
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -20%, oklch(0.35 0.2 295 / 0.4), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 100% 100%, oklch(0.3 0.18 320 / 0.25), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Avoid iOS auto-zoom on input focus (needs >=16px font) */
+  input, textarea, select { font-size: 16px; }
+
+  /* Respect safe areas on notched devices */
+  .safe-px { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+  .safe-pt { padding-top: env(safe-area-inset-top); }
+  .safe-pb { padding-bottom: env(safe-area-inset-bottom); }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    background: color-mix(in oklab, var(--card) 70%, transparent);
+    backdrop-filter: blur(14px);
+    border: 1px solid color-mix(in oklab, var(--border) 100%, transparent);
+  }
+  .glow { box-shadow: var(--shadow-glow); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg,
+    oklch(0.22 0.03 285) 0%,
+    oklch(0.32 0.08 295) 50%,
+    oklch(0.22 0.03 285) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
